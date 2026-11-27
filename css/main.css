@@ -1,0 +1,142 @@
+
+:root {
+  --card-min-width: 300px;
+  --gap: 1.25rem;
+  --ink: #1c3a2b;
+  --paper: #fbf6ee;
+  --card-bg: #ffffff;
+  --accent: #b3262e;
+  --border: #e6d9c4;
+  --font-body: "Figtree", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+
+}
+
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+
+}
+
+
+html {
+  font-size: 100%;
+  line-height: 1.5;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  color: var(--ink);
+  background: var(--paper);
+}
+
+h1 {
+  margin: 0;
+  padding: 2rem 1.25rem 0.5rem;
+  text-align: center;
+
+}
+
+.intro {
+  max-width: 60ch;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+  text-align: center;
+}
+
+footer {
+  padding: 1.5rem 1.25rem;
+  text-align: center;
+
+}
+
+
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(var(--card-min-width), 100%), 1fr));
+  gap: var(--gap);
+  list-style: none;
+  margin: 0 auto;
+  padding: 1.25rem;
+  max-width: 1400px;
+  
+}
+
+
+
+.product-item {
+  container-type: inline-size;
+}
+
+
+
+.card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+
+.card__image img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: center;
+}
+
+
+.card__content {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 0.5rem;
+  padding: 1rem;
+}
+
+
+.card__title {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.card__info {
+  margin: 0;
+  flex: 1;
+}
+
+.card__price {
+  margin: 0;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+
+
+
+@container (min-width: 380px) {
+  .card {
+    flex-direction: row;
+    align-items: start;
+  }
+
+
+  .card__image {
+    flex: 0 0 38%;
+  }
+
+  .card__image img {
+    aspect-ratio: 1 / 1;
+    object-position: left center;
+
+
+  }
+
+}
